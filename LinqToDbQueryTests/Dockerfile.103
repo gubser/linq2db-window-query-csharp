@@ -1,0 +1,9 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0.103-noble
+
+WORKDIR /src
+
+COPY LinqToDbQueryTests.csproj ./
+RUN dotnet restore
+
+COPY . .
+ENTRYPOINT ["dotnet", "test"]
